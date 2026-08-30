@@ -1,7 +1,13 @@
+GCC = gcc
+CFLAGS = -Isrc
+QWERTSRC = src/qwert.c
+QWERTOUTDIR = build/
+QWERTBIN = qwert
+
 run:
-	mkdir -p build
-	gcc qwert.c -o build/qwert
-	build/qwert
+	mkdir -p $(QWERTOUTDIR)
+	$(GCC) $(CFLAGS) $(QWERTSRC) -o $(QWERTOUTDIR)$(QWERTBIN)
+	$(QWERTOUTDIR)$(QWERTBIN)
 
 clean:
-	rm -rf build
+	rm -rf $(QWERTOUTDIR)

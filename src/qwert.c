@@ -56,8 +56,8 @@ void code_to_token(char** code, Token* token) {
         }
 
         
-        printf("Syntax error");
-        exit(1);
+        printf("\nqwert: Unknown token\n\n");
+        exit(2);
     }
 }
 
@@ -72,8 +72,15 @@ int main() {
     for (short i = 0; tokens[i].type != TOKEN_EOF; i++) {
         switch (tokens[i].type) {
             case TOKEN_PRINT:
-                printf("%d\n", tokens[++i].num);
-                break;
+                if (tokens[i + 1].type == TOKEN_NUM) {
+                    printf("%d\n", tokens[++i].num);
+                }
+                if (tokens[++i].type == TOKEN_EOL) {
+                    break;
+                } else {
+                    printf("\nqwert: Syntax Error\n\n");
+                    exit(1);
+                }
         }
     }
 
